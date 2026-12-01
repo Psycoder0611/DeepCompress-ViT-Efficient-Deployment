@@ -65,7 +65,9 @@ def build_factorized_ckpt(args):
     from src.utils.model_utils import get_layer_names, process_model_blocks
     from ours.factorized import build_factorized_model
     dim = 768 if "base" in args.model_name else 384
-    a = types.SimpleNamespace(hidden_dim=dim, rank=args.rank, device=args.device, total_blocks=12, skip_qkv=False)
+    ranks = parse_ranks(args.ranks, args.rank)
+    a = types.SimpleNamespace(hidden_dim=dim, rank=args.rank, rank_qkv=ranks["qkv"], rank_proj=ranks["proj"],
+                              rank_fc1=ranks["fc1"], rank_fc2=ranks["fc2"], device=args.device, total_blocks=12, skip_qkv=False)
     dense = build_dense(args)
     comp = timm.create_model(args.model_name, pretrained=False, num_classes=args.num_classes)
     comp.load_state_dict(dense.state_dict())
