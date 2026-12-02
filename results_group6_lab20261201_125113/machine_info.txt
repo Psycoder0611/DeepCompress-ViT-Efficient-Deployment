@@ -1,0 +1,8 @@
+Date: Tue Dec  1 12:51:13 2026
+Computer: ADS-R15-838-03
+OS: Windows-11-10.0.26200-SP0
+CPU: AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD
+Python: 3.12.10
+PyTorch: 2.5.1+cu121 (CUDA 12.1)
+timm: 1.0.31
+GPU: NVIDIA GeForce RTX 4090, 24.0 GB

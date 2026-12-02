@@ -1,0 +1,8 @@
+layer          shape  break-even r  rank used  dense MACs/tok  fact MACs/tok   change
+qkv      (384, 1152)         288.0        256         442,368        393,216   -11.1%
+proj      (384, 384)         192.0        160         147,456        122,880   -16.7%
+fc1      (384, 1536)         307.2        256         589,824        491,520   -16.7%
+fc2      (1536, 384)         307.2        256         589,824        491,520   -16.7%
+
+Per block, all 4 layers: dense 1,769,472 vs factorized 1,499,136 MACs/token
+Whole model (12 blocks, 197 tokens): saved 0.639 GMACs = 1.278 GFLOPs (negative = factorized costs MORE)

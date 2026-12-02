@@ -11,3 +11,15 @@ time,mode,tag,device,half,ranks,batch,latency_ms_median,latency_ms_p95,ms_per_im
 2026-10-29 22:00:09,factorized-random,r128_all,cpu,False,"{'qkv': 128, 'proj': 128, 'fc1': 128, 'fc2': 128}",32,261.659,278.361,8.177,37.66,275.8,185.8
 2026-10-29 22:00:12,factorized-random,r96_all,cpu,False,"{'qkv': 96, 'proj': 96, 'fc1': 96, 'fc2': 96}",1,11.469,11.584,11.469,28.66,91.4,8.3
 2026-10-29 22:00:40,factorized-random,r96_all,cpu,False,"{'qkv': 96, 'proj': 96, 'fc1': 96, 'fc2': 96}",32,232.760,251.532,7.274,28.66,267.9,184.9
+2026-12-01 13:45:29,dense,cpu_dense,cpu,False,-,1,17.662,18.274,17.662,82.66,165.6,2.5
+2026-12-01 13:45:35,dense,cpu_dense,cpu,False,-,4,50.351,54.182,12.588,82.66,174.0,10.9
+2026-12-01 13:46:23,dense,cpu_dense,cpu,False,-,32,392.070,402.824,12.252,82.66,302.0,138.9
+2026-12-01 13:46:28,factorized-ckpt,cpu_paper277,cpu,False,"{'qkv': 277, 'proj': 277, 'fc1': 277, 'fc2': 277}",1,17.607,18.000,17.607,79.57,1057.2,11.3
+2026-12-01 13:46:34,factorized-ckpt,cpu_paper277,cpu,False,"{'qkv': 277, 'proj': 277, 'fc1': 277, 'fc2': 277}",4,48.859,54.012,12.215,79.57,1045.9,0.0
+2026-12-01 13:47:21,factorized-ckpt,cpu_paper277,cpu,False,"{'qkv': 277, 'proj': 277, 'fc1': 277, 'fc2': 277}",32,385.125,395.636,12.035,79.57,1045.9,0.0
+2026-12-01 13:47:26,factorized-ckpt,cpu_pilotA,cpu,False,"{'qkv': 256, 'proj': 160, 'fc1': 256, 'fc2': 256}",1,16.486,16.952,16.486,70.29,1005.5,1.9
+2026-12-01 13:47:31,factorized-ckpt,cpu_pilotA,cpu,False,"{'qkv': 256, 'proj': 160, 'fc1': 256, 'fc2': 256}",4,45.458,48.406,11.364,70.29,1003.6,0.0
+2026-12-01 13:48:16,factorized-ckpt,cpu_pilotA,cpu,False,"{'qkv': 256, 'proj': 160, 'fc1': 256, 'fc2': 256}",32,365.771,385.702,11.430,70.29,1003.6,0.0
+2026-12-01 13:48:21,factorized-ckpt,cpu_pilotB,cpu,False,"{'qkv': 192, 'proj': 192, 'fc1': 192, 'fc2': 192}",1,14.526,14.692,14.526,55.66,937.2,2.3
+2026-12-01 13:48:26,factorized-ckpt,cpu_pilotB,cpu,False,"{'qkv': 192, 'proj': 192, 'fc1': 192, 'fc2': 192}",4,39.619,42.131,9.905,55.66,934.9,0.0
+2026-12-01 13:49:02,factorized-ckpt,cpu_pilotB,cpu,False,"{'qkv': 192, 'proj': 192, 'fc1': 192, 'fc2': 192}",32,301.691,309.324,9.428,55.66,934.9,0.0

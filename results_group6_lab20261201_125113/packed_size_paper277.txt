@@ -1,0 +1,86 @@
+
+======================================================================
+                      PARAMETER STORAGE ANALYSIS                      
+======================================================================
+
+TOTAL STORAGE: 5.27 MB
+
+Bit Precision  Storage (MB)   Percentage     Components
+----------------------------------------------------------------------
+4-bit          4.72           89.42          %8 components
+8-bit          0.28           5.40           %2 components
+16-bit         0.27           5.18           %6 components
+
+----------------------------------------------------------------------
+                  DETAILED STORAGE BY BIT PRECISION                   
+----------------------------------------------------------------------
+
+                           4-BIT COMPONENTS                           
+----------------------------------------------------------------------
+Component                Storage (MB)   Percentage of Total
+----------------------------------------------------------------------
+fc2_encoded              2.43           46.15%
+qkv_encoded              0.61           11.54%
+proj_encoded             0.61           11.54%
+fc1_encoded              0.61           11.54%
+fc1_decoder              0.20           3.85%
+qkv_decoder              0.15           2.88%
+proj_decoder             0.05           0.96%
+fc2_decoder              0.05           0.96%
+
+                           8-BIT COMPONENTS                           
+----------------------------------------------------------------------
+Component                Storage (MB)   Percentage of Total
+----------------------------------------------------------------------
+patch_embed              0.28           5.33%
+head                     0.00           0.07%
+
+                          16-BIT COMPONENTS                           
+----------------------------------------------------------------------
+Component                Storage (MB)   Percentage of Total
+----------------------------------------------------------------------
+pos_embed                0.14           2.74%
+bias_params              0.10           1.86%
+layer_norm               0.02           0.35%
+alpha_params             0.01           0.18%
+zero_point_params        0.00           0.04%
+cls_token                0.00           0.01%
+
+----------------------------------------------------------------------
+                     BREAKDOWN BY COMPONENT TYPE                      
+----------------------------------------------------------------------
+Component                Bit Precision  Storage (MB)   Percentage
+----------------------------------------------------------------------
+fc2_encoded              4-bit          2.43           46.15%
+qkv_encoded              4-bit          0.61           11.54%
+proj_encoded             4-bit          0.61           11.54%
+fc1_encoded              4-bit          0.61           11.54%
+patch_embed              8-bit          0.28           5.33%
+fc1_decoder              4-bit          0.20           3.85%
+qkv_decoder              4-bit          0.15           2.88%
+pos_embed                16-bit         0.14           2.74%
+bias_params              16-bit         0.10           1.86%
+proj_decoder             4-bit          0.05           0.96%
+fc2_decoder              4-bit          0.05           0.96%
+layer_norm               16-bit         0.02           0.35%
+alpha_params             16-bit         0.01           0.18%
+head                     8-bit          0.00           0.07%
+zero_point_params        16-bit         0.00           0.04%
+cls_token                16-bit         0.00           0.01%
+
+----------------------------------------------------------------------
+          COMPRESSED MODEL STORAGE SUMMARY BY BIT PRECISION           
+----------------------------------------------------------------------
+4-bit storage:      4.72 MB (89.42%)
+8-bit storage:      0.28 MB (5.40%)
+16-bit storage:     0.27 MB (5.18%)
+Total storage:      5.27 MB (100.00%)
+
+----------------------------------------------------------------------
+                         COMPRESSION METRICS                          
+----------------------------------------------------------------------
+Original model size: 82.66 MB (in 32-bit)
+Compressed model size: 5.27 MB
+Compression ratio:  15.7x
+
+======================================================================
