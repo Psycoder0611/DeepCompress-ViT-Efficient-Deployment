@@ -10,11 +10,11 @@ and improve AND measure latency and memory.
 | file | what it does | status |
 |---|---|---|
 | `breakeven.py` | break-even rank and per-layer MACs/FLOPs for any rank per layer type | tested (matches paper Table 3 numbers: 0.32 and 4.30 GFLOPs saved) |
-| `factorized.py` | real factorized layers `(x@Z)@D + b` built from encoder/decoder | tested on CPU with random weights |
+| `factorized.py` | real factorized layers `(x@Z)@D + b` built from encoder/decoder | tested on CPU with random weights; used on the paper checkpoint (identical 96.73%) |
 | `test_equivalence.py` | checks factorized model == decoded-dense model (authors' eval path) | passes, max diff ~6e-7 (random weights) |
-| `benchmark.py` | latency + memory for dense / factorized, batch sizes 1,4,32, writes `results/benchmark.csv` | tested on CPU only |
+| `benchmark.py` | latency + memory for dense / factorized, batch sizes 1,4,32, writes `results/benchmark.csv` | used for all final CPU and GPU results |
 
-Not tested yet: anything with the authors' real checkpoints, anything on a GPU, any training.
+Status (final): we trained Pilot A and Pilot B on CIFAR-10, and ran GPU (RTX 4090) and CPU (MacBook) benchmarks. Final numbers are in the top-level `README.md` and `results_group6_lab20261201_125113/`. Not tested: real edge hardware, repeat runs.
 
 ## Setup
 ```bash
@@ -27,8 +27,7 @@ Authors' pins: PyTorch 2.3.1, torchvision 0.18.1, timm 1.0.7. Newer versions ran
 behaves oddly, match the pins.
 
 ## Data
-- CIFAR-10: downloads itself (torchvision). NOTE: the authors' loader hard-codes `root='/data/cifar10_data'`
-  in `src/utils/data_utils.py`. Change it to `./data/cifar10` (or create `/data/cifar10_data`) before running.
+- CIFAR-10 (50,000 train / 10,000 test, resized to 224x224): downloads itself (torchvision) into `./data/cifar10` (`--data_root`). Source: https://www.cs.toronto.edu/~kriz/cifar.html
 - Dense CIFAR-10 DeiT-S checkpoint -> `saved_models/deit_small_cifar10_best.pth` (needed by `get_models`).
 - Compressed rank-277 CIFAR-10 checkpoint -> `saved_models/small_rank_277_cifar10/deit_small_patch16_224.pth`.
   Both checkpoints: links are in the authors' README (Google Drive). Check that the dense one is there; if not, we fine-tune DeiT-S ourselves.
@@ -52,6 +51,6 @@ Run each benchmark in its own process; add `--tag name` to label rows. For fair 
 same `--threads` on CPU.
 
 ## Known facts about the authors' code (read from the source)
-- `main.py` always builds ImageNet loaders (`get_dataloaders_imagenet`); CIFAR-10 training needs a small edit to use `get_dataloaders_cifar10`.
-- One `--rank` is used for all four layer types; encoder/decoder are shared across the 12 blocks, so ranks can vary per layer type (4 values), not per block.
+- `main.py` now accepts `--dataset cifar10` (our change) and per-type ranks `--rank_qkv/--rank_proj/--rank_fc1/--rank_fc2`.
+- In the authors' original code one `--rank` is used for all four layer types; encoder/decoder are shared across the 12 blocks, so ranks can vary per layer type (4 values), not per block.
 - `inference.py` evaluates accuracy on decoded dense weights and calls `.cuda()`, so it needs a GPU. It counts FLOPs and parameter storage but never times anything.
